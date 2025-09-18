@@ -154,7 +154,14 @@ export default function EquityAndDrawdown({ data = [] }) {
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
         <div className="min-w-[200px]">
           <h3 className="text-lg font-semibold">Equity curve</h3>
-          <p className="text-sm text-gray-500">Live since 2019-01-01</p>
+           <p className="text-sm text-gray-500">
+    Live since{" "}
+    {fromDate
+      ? fromDate
+      : processed.length
+      ? processed[0].dateISO
+      : "N/A"}
+  </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
